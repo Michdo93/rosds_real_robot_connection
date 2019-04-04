@@ -46,8 +46,10 @@ class MainForm(npyscreen.ActionFormMinimal):
 
     # Override method that triggers when you click the "ok"
     def on_ok(self):
-        # Before exiting we need to turn of the system
-        self.spawn_notify_popup(mode="OFF")
+        # Before exiting we need to turn off the system if it was ON
+        if self.on_off.value[0] == "ON":
+            self.spawn_notify_popup(mode="OFF")
+
         self.parentApp.setNextForm(None)
     # Override method that triggers when you click the "cancel"
 
