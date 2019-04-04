@@ -66,7 +66,7 @@ class RealRobotCli(object):
                 mode = REMOTE_WORD
                 # Because we want to TUNR ON, we will need to get the URL
                 # We get the URL for the real robot connection
-                self.robot_url = real_robot_cli.get_device_husarnet_link()
+                self.robot_url = self.get_device_husarnet_link()
                 robot_url_status = (self.robot_url is not None)
             else:
                 self.robot_url = None

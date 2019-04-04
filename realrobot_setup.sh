@@ -24,6 +24,6 @@ bash -c "echo \"export ROS_MASTER_URI=http://master:11311\" >> ~/.bashrc"
 sudo bash -c "echo \"::1 master  # Added by Theconstruct\" >> /etc/hosts"
 sudo bash -c "echo \"::1 $NAME_OF_YOUR_DEVICE  # Added by Theconstruct\" >> /etc/hosts"
 
-# Add you rdevice to Husarnet, generate the link to gove to ROSDS
-sudo husarnet websetup
+# We install dependencies fro UI
+sudo pip install npyscreen
  
