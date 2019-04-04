@@ -7,6 +7,9 @@ import subprocess
 etc_hosts_file = "/etc/hosts"
 new_etc_hosts_file = "/etc/new_hosts"
 
+AUTO_WORD = "AutoMode"
+REMOTE_WORD = "RemoteMode"
+
 def set_etc_hosts_mode(mode, device_name):
     """
 
@@ -17,9 +20,9 @@ def set_etc_hosts_mode(mode, device_name):
     """
 
     # We first remove any elements that shouln't be there
-    if mode == "AutoMode":
+    if mode == AUTO_WORD:
         bad_words = ['# managed by Husarnet']
-    if mode == "RemoteMode":
+    if mode == REMOTE_WORD:
         bad_words = ['# Added by Theconstruct']
 
     try:
@@ -29,7 +32,7 @@ def set_etc_hosts_mode(mode, device_name):
                     newfile.write(line)
 
         # We add any element we need for the selected mode
-        if mode == "AutoMode":
+        if mode == AUTO_WORD:
             new_etc_hosts_file_object = open(new_etc_hosts_file, "a")
             automode_string = "::1 master  # Added by Theconstruct"
             new_etc_hosts_file_object.write(automode_string + "\n")
@@ -40,8 +43,8 @@ def set_etc_hosts_mode(mode, device_name):
         os.remove(etc_hosts_file)
         os.rename(new_etc_hosts_file, etc_hosts_file)
         return True, 'set etc hosts finished successully'
-    except Exception, err:
-        return False, err
+    except Exception as ex:
+        return False, ex
 
 
 
@@ -49,10 +52,10 @@ if __name__ == "__main__":
     
     if len(sys.argv) > 2:
         mode = sys.argv[1]
-	device_name = sys.argv[2]        
-       	success, msg_out = set_etc_hosts_mode(mode=mode, device_name=device_name)
+        device_name = sys.argv[2]
+        success, msg_out = set_etc_hosts_mode(mode=mode, device_name=device_name)
         print("success="+str(success)+"\nmsg="+str(msg_out))
-	if not success:
-		print("Remember to execute this script with sudo!")
+        if not success:
+            print("Remember to execute this script with sudo!")
     else:
         print("success = False\nmsg= Use: sudo python set_etc_hosts_mode.py mode device_name\n(AutoMode For Non Connected, RemoteMode for Connected) ")
