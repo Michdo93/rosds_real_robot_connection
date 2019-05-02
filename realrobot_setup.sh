@@ -44,10 +44,12 @@ echo "-- Installing local web application --"
 # Create ROSDS Connector web server
 export CURRENT_DIR=$(pwd)
 mkdir -p /usr/share/rosds_connector
+rm -rf /usr/share/rosds_connector/{,.}*
 git clone https://bitbucket.org/theconstructcore/robotwebapp.git /usr/share/rosds_connector
 cd /usr/share/rosds_connector
 npm install
 cd $CURRENT_DIR
+
 # Create service file
 cat <<EOT > /etc/systemd/system/rosds_connector.service
 [Unit]
@@ -56,8 +58,8 @@ After=network.target
 
 
 [Service]
-ExecStart=/home/${SUDO_USER}/.nvm/versions/node/v10.15.3/bin/forever start /usr/share/rosds_connector/bin/www
-ExecStop=/home/${SUDO_USER}/.nvm/versions/node/v10.15.3/bin/forever stop /usr/share/rosds_connector/bin/www
+ExecStart=/usr/share/rosds_connector/start.sh ${SUDO_USER}
+ExecStop=/usr/share/rosds_connector/stop.sh ${SUDO_USER}
 Restart=always
 RestartSec=10                       # Restart service after 10 seconds if node service crashes
 StandardOutput=syslog               # Output to syslog
@@ -71,6 +73,8 @@ WantedBy=multi-user.target
 EOT
 
 # Start service and enable it at start up
+systemctl daemon-reload
+systemctl stop rosds_connector.service
 systemctl start rosds_connector.service
 systemctl enable rosds_connector.service
 
