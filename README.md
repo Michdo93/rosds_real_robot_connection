@@ -10,9 +10,7 @@
 
 ## Establish Real Robot Connection
 
-
-
-1. Start the real_robot_client with SUDO privileges: `sudo python real_robot_cli_ui.py`
-2. Type in the NAME_YOU_WANT_FOR_YOUR_DEVICE.
-3. Select ON checkbox to ACTIVATE, OFF to Reset Standalone values
-4. Once done , please copy the URL and use it in ROSDS to establish the real robot Connection
+1. Open your web browser the page: http://localhost:3000
+2. Type in the "Device Name" field
+3. Click on "Turn On"
+4. Copy the URL given and paste to ROSDS field below the device name
