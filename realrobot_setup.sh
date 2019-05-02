@@ -1,8 +1,7 @@
 #! /usr/bin/env bash
-if [ -z "$1" ]
-  then
-    echo "No Name for Device supplied, Use: realrobot_setup.sh NAME_OF_DEVICE"
-    exit 1
+if [ "$EUID" -ne 0 ]
+  then echo "Please run as root"
+  exit
 fi
 
 echo "Warning_ You should have installed ROS before executing this script... Be warned!"
@@ -27,7 +26,7 @@ npm install -g forever
 
 echo "-- Configuring .bashrc --"
 # Configure .bashrc
-NAME_OF_YOUR_DEVICE=$1
+NAME_OF_YOUR_DEVICE=$HOSTNAME
 bash -c "echo \"export ROS_IPV6=on\" >> ~/.bashrc"
 bash -c "echo \"export ROS_HOSTNAME=$NAME_OF_YOUR_DEVICE\" >> ~/.bashrc"
 bash -c "echo \"export ROS_MASTER_URI=http://master:11311\" >> ~/.bashrc"
