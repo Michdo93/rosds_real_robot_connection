@@ -20,23 +20,6 @@ export NVM_DIR="$HOME/.nvm"
 # Install required version of NPM
 nvm install v10.15.3
 nvm use v10.15.3
-# Install necessary package
-npm install -g forever
-
-
-echo "-- Configuring .bashrc --"
-# Configure .bashrc
-NAME_OF_YOUR_DEVICE=$HOSTNAME
-bash -c "echo \"export ROS_IPV6=on\" >> ~/.bashrc"
-bash -c "echo \"export ROS_HOSTNAME=$NAME_OF_YOUR_DEVICE\" >> ~/.bashrc"
-bash -c "echo \"export ROS_MASTER_URI=http://master:11311\" >> ~/.bashrc"
-. ~/.bashrc
-
-
-echo "-- Configuring /etc/hosts for AutoMode --"
-# Add at the end of your ETC HOSTS
-sudo bash -c "echo \"::1 master  # Added by Theconstruct\" >> /etc/hosts"
-sudo bash -c "echo \"::1 $NAME_OF_YOUR_DEVICE  # Added by Theconstruct\" >> /etc/hosts"
 
 
 echo "-- Installing local web application --"
@@ -48,6 +31,18 @@ git clone https://bitbucket.org/theconstructcore/robotwebapp.git /usr/share/rosd
 cd /usr/share/rosds_connector
 npm install
 cd $CURRENT_DIR
+
+
+echo "-- Configuring .bashrc --"
+# Configure .bashrc
+bash -c "echo \"source /usr/share/rosds_connector/source.sh\" >> ~/.bashrc"
+. ~/.bashrc
+
+
+echo "-- Configuring /etc/hosts for AutoMode --"
+# Add at the end of your ETC HOSTS
+sudo bash -c "echo \"::1 master  # Added by Theconstruct\" >> /etc/hosts"
+sudo bash -c "echo \"::1 $HOSTNAME  # Added by Theconstruct\" >> /etc/hosts"
 
 # Create service file
 cat <<EOT > /etc/systemd/system/rosds_connector.service
