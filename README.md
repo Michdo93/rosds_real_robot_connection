@@ -4,7 +4,7 @@
 
 
 1. Clone this git into your Device: `git clone https://bitbucket.org/theconstructcore/rosds_real_robot_connection.git`
-2. Execute the setup script: `./realrobot_setup.sh NAME_YOU_WANT_FOR_YOUR_DEVICE`
+2. Execute the setup script: `./realrobot_setup.sh`
 
 ---
 
