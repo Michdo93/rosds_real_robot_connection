@@ -4,9 +4,10 @@
 
 
 1. Clone this git into your Device: `git clone https://bitbucket.org/theconstructcore/rosds_real_robot_connection.git`
-2. Execute the setup script: `cd rosds_real_robot_connection; sudo ./realrobot_setup.sh`
-3. Restart the system: `sudo reboot`
-4. Check that the sustem is working: `systemctl status rosds_connector.service`
+2. Install curl: sudo apt install curl
+3. Execute the setup script: `cd rosds_real_robot_connection; sudo ./realrobot_setup.sh`
+4. Restart the system: `sudo reboot`
+5. Check that the sustem is working: `systemctl status rosds_connector.service`
 
 You should get the STATUS: Active: active 
 
